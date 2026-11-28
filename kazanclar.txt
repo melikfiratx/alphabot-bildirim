@@ -209,3 +209,4 @@ Riftide 2.hesap @riftidegame
 Riftide 3.hesap @riftidegame
 The noones 1.hesap @thenoonesnft FCFS
 The noones 2.hesap @thenoonesnft FCFS
+MISS ZERO 3.hesap @misszero_nft 30 FCFS
