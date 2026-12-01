@@ -214,3 +214,4 @@ Rarelist 2.hesap @rarelistio 11x WL
 Sword • Niblekins • 2.hesap @niblekins FCFS
 StrayKin 3.hesap @straykinnft 44x WL
 yoricolors 2.hesap @yoricolors FCFS
+Arakuni 1.hesap @arakuni_ WL
