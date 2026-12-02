@@ -106,7 +106,8 @@ def kayit_ol(api_key, slug):
     return siniflandir(sonuc or hata_metni(cevap) or "Bilinmeyen hata")
 
 
-CEVIRI = [
+CEVIRI = [ 
+    ("registration is pending", "ok", ""),
     ("already entered", "zaten", "Zaten katılmışsın"),
     ("task", "hata", "Görev eksik"),
     ("requirement", "hata", "Şart eksik"),
