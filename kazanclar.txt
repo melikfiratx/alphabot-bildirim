@@ -216,3 +216,5 @@ StrayKin 3.hesap @straykinnft 44x WL
 yoricolors 2.hesap @yoricolors FCFS
 Arakuni 1.hesap @arakuni_ WL
 LoSW 2.hesap @losw_rh 28 GTD
+
+arakuni 7551li hesap wl cano @arakuni_
