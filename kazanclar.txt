@@ -218,5 +218,7 @@ Arakuni 1.hesap @arakuni_ WL
 LoSW 2.hesap @losw_rh 28 GTD
 
 arakuni 7551li hesap wl cano @arakuni_
+@arakuni_ d7 li wl 
+@arakuni_ fea7 li wl 
 
 
