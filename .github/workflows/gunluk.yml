@@ -13,11 +13,11 @@ concurrency:
 jobs:
   gunluk:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
       - name: Penceredeki cekilislere katil
-        run: python3 gunluk.py
+        run: python3 -u gunluk.py
         env:
           JOIN_BOT_TOKEN: ${{ secrets.JOIN_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
