@@ -226,3 +226,4 @@ The Chartkins 3.hesap @thechartkins WL
 MiamiNights 2.hesap @miaminightsxyz FCFS
 _topcats 3.hesap @_topcats 53x WL
 wearegfn 3.hesap @wearegfn FCFS
+RIFTIDE 1.hesap @riftidegame GTD
