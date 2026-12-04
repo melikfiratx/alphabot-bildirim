@@ -1,8 +1,13 @@
 """
 Gunluk otomatik katilim (her gun 00:00 ve 16:00)
 - Edge hesabinin listesi: My communities + Unregistered + aktif, en yakinda biten once.
-- 00:00 turu: ayni gun 16:00'ya kadar bitecekler. 16:00 turu: gece 00:00'a kadar bitecekler.
+- 00:00 turu: 16:15'e kadar bitecekler. 16:00 turu: gece 00:15'e kadar bitecekler.
+  (15 dk tasma: sinirdan hemen sonra biten cekilisler kacmasin; zaten katildiklari
+  listeye bir daha gelmedigi icin cift katilim olmaz.)
 - 4 hesapla katilir (Firo: GTD'si olan hesap atlanir), hata alanlari 1 kez daha dener.
+- Dogrulama: Alphabot "kaydin aliniyor" deyip sonradan kaydi dusurebiliyor. Bu yuzden
+  tur sonunda her hesabin "katilmadiklarim" listesine bakar; katildi sandigi ama
+  listede hala duran cekilislere tekrar katilir.
 - Sonucu @AlphaKatilimBot'tan yazar. katilim.py ve firo.py'yi kullanir.
 """
 import json
@@ -21,6 +26,8 @@ MAX_WINNERS = int(os.environ.get("MAX_WINNERS", "0") or 0)  # 0 = sinir yok
 HARIC = [w.strip().lower() for w in os.environ.get("HARIC", "").split(",") if w.strip()]
 TR = timezone(timedelta(hours=3))
 BEKLEME_SN = 0.8
+TASMA_DK = 15            # pencere sinirindan sonra kac dakikaya kadar bitenler de alinsin
+DOGRULAMA_BEKLEME = 180  # kayitlardan sonra Alphabot'un islemesi icin bekleme (sn)
 TEKRAR_YOK = ("Çekiliş bitmiş", "Çekiliş bulunamadı", "API anahtarı geçersiz", "Çekiliş henüz başlamadı")
 
 
@@ -43,11 +50,11 @@ def pencere_sonu(simdi):
             return aday
 
 
-def sayfa_getir(sayfa):
+def sayfa_getir(sayfa, key=None):
     params = {"scope": "community", "filter": "unregistered", "status": "active",
               "sort": "ending", "sortDir": 1, "pageSize": 50, "pageNum": sayfa}
     url = "https://api.alphabot.app/v1/raffles?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {EDGE_KEY}",
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key or EDGE_KEY}",
                                                "User-Agent": "alphabot-gunluk"})
     for deneme in range(3):
         try:
@@ -63,11 +70,11 @@ def sayfa_getir(sayfa):
     return [], True
 
 
-def cekilisleri_getir(sinir_ms):
+def cekilisleri_getir(sinir_ms, key=None):
     hepsi, eksik = [], False
     for sayfa in range(6):
         try:
-            raffles, son = sayfa_getir(sayfa)
+            raffles, son = sayfa_getir(sayfa, key)
         except Exception as e:
             print(f"Sayfa {sayfa} alinamadi: {e}")
             eksik = True
@@ -80,14 +87,59 @@ def cekilisleri_getir(sinir_ms):
     return hepsi, eksik
 
 
+def katilmadiklar(key, sinir_ms):
+    """Bu hesabin hala 'katilmadim' gorunen cekilisleri (slug kumesi). Olmazsa None."""
+    raffles, eksik = cekilisleri_getir(sinir_ms, key)
+    if eksik and not raffles:
+        return None
+    return {r.get("slug") for r in raffles if r.get("slug")}
+
+
+def dogrula(secilen, sonuclar, aktif, sinir_ms):
+    """Katildi sanilan ama Alphabot'ta kaydi olmayanlara tekrar katil.
+    (yeniden katilinan, hala olmayan) sayilarini dondurur."""
+    simdi_ms = time.time() * 1000
+    hedef = {r["slug"] for r in secilen if (to_ms(r.get("endDate")) or 0) > simdi_ms + 60_000}
+    yeniden, kayip = 0, 0
+    for tur in range(2):
+        print(f"Dogrulama {tur + 1}: {DOGRULAMA_BEKLEME} sn bekleniyor")
+        time.sleep(DOGRULAMA_BEKLEME)
+        bulunan = 0
+        for ad, key in aktif:
+            liste = katilmadiklar(key, sinir_ms)
+            if liste is None:
+                print(f"{ad}: liste alinamadi, dogrulama atlandi")
+                continue
+            for s in sorted(hedef & liste):
+                if sonuclar[s][ad][0] not in ("ok", "zaten"):
+                    continue
+                bulunan += 1
+                print(f"[dogrulama] {ad} {s}: kayit gorunmuyor")
+                if tur == 0:
+                    d, a = kt.kayit_ol(key, s)
+                    if d in ("ok", "zaten"):
+                        yeniden += 1
+                    else:
+                        sonuclar[s][ad] = ("hata", a + " (kayıt düşmüştü, tekrar denendi)")
+                    time.sleep(BEKLEME_SN)
+                else:
+                    sonuclar[s][ad] = ("hata", "Alphabot kaydı düşürdü (2 kez denendi)")
+                    kayip += 1
+            time.sleep(2)
+        if bulunan == 0:
+            break
+    return max(yeniden - kayip, 0), kayip
+
+
 def main():
     simdi = datetime.now(TR)
     sinir = pencere_sonu(simdi)
-    simdi_ms, sinir_ms = simdi.timestamp() * 1000, sinir.timestamp() * 1000
+    simdi_ms = simdi.timestamp() * 1000
+    sinir_ms = (sinir + timedelta(minutes=TASMA_DK)).timestamp() * 1000
     etiket = f"{simdi.strftime('%H:%M')} → {sinir.strftime('%d.%m %H:%M')}"
 
     raffles, eksik = cekilisleri_getir(sinir_ms)
-    print(f"{len(raffles)} cekilis geldi, pencere: {etiket}")
+    print(f"{len(raffles)} cekilis geldi, pencere: {etiket} (+{TASMA_DK} dk)")
 
     secilen, atlanan_cok, atlanan_haric = [], [], []
     for r in raffles:
@@ -140,6 +192,13 @@ def main():
             sonuclar[s][ad] = (d, a)
             time.sleep(BEKLEME_SN)
 
+    # Dogrulama: Alphabot'un sessizce dusurdugu kayitlar
+    try:
+        yeniden, kayip = dogrula(secilen, sonuclar, aktif, sinir_ms)
+    except Exception as e:
+        print("Dogrulama yapilamadi:", e)
+        yeniden, kayip = 0, 0
+
     # Rapor (kisa): sadece sorunlu olanlar ayrintili
     IKON = {"ok": "✅", "zaten": "☑️", "hata": "⚠️", "atla": "⏭️"}
     sayac = {"ok": 0, "zaten": 0, "hata": 0, "atla": 0}
@@ -162,6 +221,10 @@ def main():
              f"⏭️ {sayac['atla']} GTD'n var · ⚠️ {sayac['hata']} sorun"]
     if duzelen:
         mesaj.append(f"🔁 {duzelen} kayıt ikinci denemede tamamlandı")
+    if yeniden:
+        mesaj.append(f"🔎 {yeniden} kaydı Alphabot düşürmüştü, tekrar katıldım")
+    if kayip:
+        mesaj.append(f"❗ {kayip} kayıt tekrar denemeye rağmen Alphabot'ta görünmüyor (aşağıda)")
     if sorunlar:
         mesaj += ["", "Sorunlu olanlar (C=Chrome E=Edge F=Firefox B=Brave):"] + sorunlar
     if atlanan_cok:
