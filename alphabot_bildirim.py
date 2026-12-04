@@ -84,6 +84,8 @@ def kayit_ol(api_key, slug):
     gecersiz = isinstance(val, dict) and (val.get("valid") is False or val.get("success") is False)
     if cevap.get("success") and not gecersiz:
         return "ok", ""
+    if "registration is pending" in json.dumps(cevap).lower():
+        return "ok", ""
     return siniflandir(data.get("resultMd") or cevap.get("message") or "Bilinmeyen hata")
 
 
