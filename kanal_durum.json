@@ -3,7 +3,7 @@
   "forum": true,
   "hash": -2973985801660215867,
   "id": 3134527382,
-  "son_id": 38432
+  "son_id": 38434
  },
  "House": {
   "forum": false,
@@ -21,6 +21,8 @@
   "heathside-x-riftide-fcfs-4xy75e",
   "heathside-x-riftide-gtd-eaoiah",
   "heathside-x-ankou-fcfs-erqoa6",
-  "heathside-x-ankou-gtd-dapot8"
+  "heathside-x-ankou-gtd-dapot8",
+  "heathside-x-hoodwale-fcfs-mp2qeq",
+  "heathside-x-hoodwale-gtd-yiikga"
  ]
 }
