@@ -234,3 +234,6 @@ The Eyes 3.hesap @theeyesbtc
 cubitsrh 2.hesap @cubitsrh 42x GTD and 100x FCFS
 Ankou 1.hesap @ankou_art FCFS
 Ankou 2.hesap @ankou_art GTD
+Hoodwale 1.hesap @hoodwalenft WL
+Hoodwale 2.hesap @hoodwalenft WL
+Hoodwale 3.hesap @hoodwalenft WL
