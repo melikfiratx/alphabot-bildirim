@@ -241,3 +241,4 @@ KozmoRebels 1.hesap @kozmorebels GTD
 KozmoRebels 2.hesap @kozmorebels FCFS
 KozmoRebels 3.hesap @kozmorebels FCFS
 fido_friends 3.hesap @fido_friends WL
+Cubby and 3.hesap @cubbynfts 22x GTD and 170x FCFS
