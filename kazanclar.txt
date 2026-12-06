@@ -232,3 +232,5 @@ Clawlings 3.hesap @clawlingsrh (GTD)
 PAX GOTHAMISTA 3.hesap @pax_gothamista
 The Eyes 3.hesap @theeyesbtc
 cubitsrh 2.hesap @cubitsrh 42x GTD and 100x FCFS
+Ankou 1.hesap @ankou_art FCFS
+Ankou 2.hesap @ankou_art GTD
