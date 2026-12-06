@@ -240,3 +240,4 @@ Hoodwale 3.hesap @hoodwalenft WL
 KozmoRebels 1.hesap @kozmorebels GTD
 KozmoRebels 2.hesap @kozmorebels FCFS
 KozmoRebels 3.hesap @kozmorebels FCFS
+fido_friends 3.hesap @fido_friends WL
