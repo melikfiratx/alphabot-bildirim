@@ -237,3 +237,6 @@ Ankou 2.hesap @ankou_art GTD
 Hoodwale 1.hesap @hoodwalenft WL
 Hoodwale 2.hesap @hoodwalenft WL
 Hoodwale 3.hesap @hoodwalenft WL
+KozmoRebels 1.hesap @kozmorebels GTD
+KozmoRebels 2.hesap @kozmorebels FCFS
+KozmoRebels 3.hesap @kozmorebels FCFS
