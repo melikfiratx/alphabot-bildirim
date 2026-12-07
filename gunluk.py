@@ -28,6 +28,9 @@ TR = timezone(timedelta(hours=3))
 BEKLEME_SN = 0.8
 TASMA_DK = 15            # pencere sinirindan sonra kac dakikaya kadar bitenler de alinsin
 DOGRULAMA_BEKLEME = 180  # kayitlardan sonra Alphabot'un islemesi icin bekleme (sn)
+KURTARMA_ARALIK = 10     # dusen kayitlari yeniden denerken her kayit arasi (sn)
+KURTARMA_SURE_SINIRI = 70 * 60  # tur bu kadar surduyse kurtarmayi birak (GitHub siniri 90 dk)
+BASLANGIC = time.time()
 TEKRAR_YOK = ("Çekiliş bitmiş", "Çekiliş bulunamadı", "API anahtarı geçersiz", "Çekiliş henüz başlamadı")
 
 
@@ -104,7 +107,7 @@ def dogrula(secilen, sonuclar, aktif, sinir_ms):
     for tur in range(2):
         print(f"Dogrulama {tur + 1}: {DOGRULAMA_BEKLEME} sn bekleniyor")
         time.sleep(DOGRULAMA_BEKLEME)
-        bulunan = 0
+        dusen = []  # (slug, hesap, anahtar)
         for ad, key in aktif:
             liste = katilmadiklar(key, sinir_ms)
             if liste is None:
@@ -113,21 +116,30 @@ def dogrula(secilen, sonuclar, aktif, sinir_ms):
             for s in sorted(hedef & liste):
                 if sonuclar[s][ad][0] not in ("ok", "zaten"):
                     continue
-                bulunan += 1
                 print(f"[dogrulama] {ad} {s}: kayit gorunmuyor")
-                if tur == 0:
-                    d, a = kt.kayit_ol(key, s)
-                    if d in ("ok", "zaten"):
-                        yeniden += 1
-                    else:
-                        sonuclar[s][ad] = ("hata", a + " (kayıt düşmüştü, tekrar denendi)")
-                    time.sleep(BEKLEME_SN)
-                else:
-                    sonuclar[s][ad] = ("hata", "Alphabot kaydı düşürdü (2 kez denendi)")
-                    kayip += 1
+                dusen.append((s, ad, key))
             time.sleep(2)
-        if bulunan == 0:
+        if not dusen:
             break
+        if tur == 0:
+            # Yavas kurtarma: tek tek ve aralikli (link botuyla elle atinca kabul ediliyor;
+            # toplu gonderimde Alphabot'un kontrolleri basarisiz oluyor olabilir)
+            dusen.sort(key=lambda x: (x[0], x[1]))
+            print(f"{len(dusen)} kayit yavasca yeniden denenecek ({KURTARMA_ARALIK} sn arayla)")
+            for s, ad, key in dusen:
+                if time.time() - BASLANGIC > KURTARMA_SURE_SINIRI:
+                    print("Sure siniri: kalan kurtarma denemeleri atlandi")
+                    break
+                d, a = kt.kayit_ol(key, s)
+                if d in ("ok", "zaten"):
+                    yeniden += 1
+                else:
+                    sonuclar[s][ad] = ("hata", a + " (kayıt düşmüştü, tekrar denendi)")
+                time.sleep(KURTARMA_ARALIK)
+        else:
+            for s, ad, key in dusen:
+                sonuclar[s][ad] = ("hata", "Alphabot kabul etmedi (şart eksik olabilir)")
+                kayip += 1
     return max(yeniden - kayip, 0), kayip
 
 
@@ -138,7 +150,20 @@ def main():
     sinir_ms = (sinir + timedelta(minutes=TASMA_DK)).timestamp() * 1000
     etiket = f"{simdi.strftime('%H:%M')} → {sinir.strftime('%d.%m %H:%M')}"
 
-    raffles, eksik = cekilisleri_getir(sinir_ms)
+    # Her hesabin kendi "katilmadiklarim" listesi alinir ve birlestirilir.
+    # (Boylece sonradan eklenen / geride kalan bir hesap da eksiklerini tamamlar.)
+    aktif = [(ad, key) for ad, key in kt.HESAPLAR if key]
+    raffles, eksik, hesap_listesi, gorulen = [], False, {}, set()
+    for ad, key in aktif:
+        liste, eks = cekilisleri_getir(sinir_ms, key)
+        eksik = eksik or eks
+        hesap_listesi[ad] = None if (eks and not liste) else {r.get("slug") for r in liste}
+        for r in liste:
+            if r.get("slug") not in gorulen:
+                gorulen.add(r.get("slug"))
+                raffles.append(r)
+        print(f"{ad}: {len(liste)} katilmadigi cekilis")
+        time.sleep(2)
     print(f"{len(raffles)} cekilis geldi, pencere: {etiket} (+{TASMA_DK} dk)")
 
     secilen, atlanan_cok, atlanan_haric = [], [], []
@@ -159,7 +184,6 @@ def main():
         kt.mesaj_at(f"🌙 Günlük katılım ({etiket}): bu pencerede katılınacak çekiliş yok.")
         return
 
-    aktif = [(ad, key) for ad, key in kt.HESAPLAR if key]
     kt.mesaj_at(f"🌙 Günlük katılım başladı ({etiket}): {len(secilen)} çekiliş, {len(aktif)} hesap...")
 
     firo_veri = firo.yukle()
@@ -171,6 +195,9 @@ def main():
         for ad, key in aktif:
             if firo.atla_mi(firo_veri, ad, r):
                 sonuclar[s][ad] = ("atla", "")
+                continue
+            if hesap_listesi.get(ad) is not None and s not in hesap_listesi[ad]:
+                sonuclar[s][ad] = ("zaten", "")  # bu hesap zaten katilmis
                 continue
             sonuclar[s][ad] = kt.kayit_ol(key, s)
             time.sleep(BEKLEME_SN)  # dakikada 100 kayit sinirinin altinda kal
