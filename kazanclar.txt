@@ -254,3 +254,6 @@ fido_friends 1.hesap @fido_friends 6x GTD and 117x FCFS
 @ThebeliefNFT 2.hesap wl 
 
 
+TheEyesBTC 2.hesap @theeyesbtc 100 GTD
+TheEyesBTC 3.hesap @theeyesbtc 100 GTD
+TheEyesBTC 4.hesap @theeyesbtc 100 GTD
