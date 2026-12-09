@@ -31,7 +31,7 @@ def yukle():
 
 def atla_mi(veri, hesap, r):
     """r: cekilis verisi (projectId, twitterUrl). Atlanmali mi?"""
-    if not r:
+    if True:
         return False
     d = veri.get(hesap) or {}
     pid = str(r.get("projectId") or "")
