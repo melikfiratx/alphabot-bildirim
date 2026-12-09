@@ -155,6 +155,10 @@ def main():
     simdi_ms = simdi.timestamp() * 1000
     sinir_ms = (sinir + timedelta(minutes=TASMA_DK)).timestamp() * 1000
     etiket = f"{simdi.strftime('%H:%M')} → {sinir.strftime('%d.%m %H:%M')}"
+    # Ana turlar 00:00 ve 16:00 (gecikmeli baslasa da). Digerleri telafi turu: sessiz,
+    # sadece yeni bir katilim olursa kisa bir mesaj atar.
+    dk = simdi.hour * 60 + simdi.minute
+    telafi = not (dk < 60 or dk >= 23 * 60 + 45 or 15 * 60 + 45 <= dk < 17 * 60)
 
     # Her hesabin kendi "katilmadiklarim" listesi alinir ve birlestirilir.
     # (Boylece sonradan eklenen / geride kalan bir hesap da eksiklerini tamamlar.)
@@ -187,10 +191,14 @@ def main():
             secilen.append(r)
 
     if not secilen:
-        kt.mesaj_at(f"🌙 Günlük katılım ({etiket}): bu pencerede katılınacak çekiliş yok.")
+        if not telafi:
+            kt.mesaj_at(f"🌙 Günlük katılım ({etiket}): bu pencerede katılınacak çekiliş yok.")
+        else:
+            print("Telafi turu: katilinacak cekilis yok.")
         return
 
-    kt.mesaj_at(f"🌙 Günlük katılım başladı ({etiket}): {len(secilen)} çekiliş, {len(aktif)} hesap...")
+    if not telafi:
+        kt.mesaj_at(f"🌙 Günlük katılım başladı ({etiket}): {len(secilen)} çekiliş, {len(aktif)} hesap...")
 
     firo_veri = firo.yukle()
     sonuclar = {r["slug"]: {} for r in secilen}
@@ -266,7 +274,19 @@ def main():
         mesaj += ["", "Hariç listesinden atlanan: " + ", ".join(atlanan_haric)]
     if eksik:
         mesaj += ["", "ℹ️ Alphabot istek sınırı yüzünden liste tam alınamadı; bazı çekilişler eksik olabilir."]
-    kt.mesaj_at("\n".join(mesaj))
+    if not telafi:
+        kt.mesaj_at("\n".join(mesaj))
+        return
+    # Telafi turu: tam ozet sadece logda; Telegram'a sadece yeni katilimlar
+    print("\n".join(mesaj))
+    yeni = [r["slug"] for r in secilen
+            if any(sonuclar[r["slug"]][ad][0] == "ok" for ad, _ in aktif)]
+    if yeni:
+        satir = [f"🔄 Telafi turu ({simdi.strftime('%H:%M')}): {len(yeni)} çekilişe yeni katılım"]
+        for s in yeni:
+            hesaplar = ", ".join(ad for ad, _ in aktif if sonuclar[s][ad][0] == "ok")
+            satir.append(f"✅ {hesaplar}\n   https://www.alphabot.app/{s}")
+        kt.mesaj_at("\n".join(satir))
 
 
 if __name__ == "__main__":
