@@ -58,7 +58,7 @@ def kayit_ol(api_key, slug):
     """('ok'|'zaten'|'hata', aciklama)"""
     req = urllib.request.Request(
         "https://api.alphabot.app/v1/register",
-        data=json.dumps({"slug": slug}).encode(),
+        data=json.dumps(firo.govde(HESAPLAR, api_key, slug)).encode(),
         headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json",
                  "User-Agent": "alphabot-bildirim"},
         method="POST",
