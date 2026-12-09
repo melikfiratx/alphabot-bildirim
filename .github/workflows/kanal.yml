@@ -36,6 +36,7 @@ jobs:
           ALPHABOT_API_KEY: ${{ secrets.ALPHABOT_API_KEY }}
           ALPHABOT_KEY_FIREFOX: ${{ secrets.ALPHABOT_KEY_FIREFOX }}
           ALPHABOT_KEY_BRAVE: ${{ secrets.ALPHABOT_KEY_BRAVE }}
+          CUZDANLAR: ${{ secrets.CUZDANLAR }}
 
       - name: Durumu kaydet
         if: always()
