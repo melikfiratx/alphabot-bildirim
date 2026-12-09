@@ -162,6 +162,12 @@ def tek_cekilis(slug, api_key):
         print(f"[firo {slug}] {e}")
         return None
     data = cevap.get("data") or {}
+    if isinstance(data, dict):
+        # [tani] cevapta kullanicinin girisi (entry) var mi? Sadece alan adlari yazilir.
+        entry = data.get("entry")
+        print(f"[tani {slug}] ust alanlar: {sorted(data.keys())}; entry: "
+              + (f"{sorted(entry.keys())}, mintAddress var: {bool(entry.get('mintAddress'))}"
+                 if isinstance(entry, dict) else type(entry).__name__))
     if isinstance(data, dict) and isinstance(data.get("raffle"), dict):
         data = data["raffle"]
     return data if isinstance(data, dict) else None
