@@ -65,7 +65,7 @@ def kayit_ol(api_key, slug):
     """(durum, aciklama) dondurur. durum: 'ok' | 'zaten' | 'hata'"""
     req = urllib.request.Request(
         "https://api.alphabot.app/v1/register",
-        data=json.dumps({"slug": slug}).encode(),
+        data=json.dumps(firo.govde(HESAPLAR, api_key, slug)).encode(),
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
@@ -106,7 +106,7 @@ def kayit_ol(api_key, slug):
     return siniflandir(sonuc or hata_metni(cevap) or "Bilinmeyen hata")
 
 
-CEVIRI = [ 
+CEVIRI = [
     ("registration is pending", "ok", ""),
     ("already entered", "zaten", "Zaten katılmışsın"),
     ("task", "hata", "Görev eksik"),
