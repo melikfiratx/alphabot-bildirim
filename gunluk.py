@@ -83,8 +83,14 @@ def cekilisleri_getir(sinir_ms, key=None):
             eksik = True
             break
         hepsi += raffles
-        bitisler = [to_ms(r.get("endDate")) for r in raffles]
-        if son or not raffles or (bitisler[-1] and bitisler[-1] > sinir_ms):
+        bitisler = [b for b in (to_ms(r.get("endDate")) for r in raffles) if b]
+        penceredeki = sum(1 for b in bitisler if b <= sinir_ms)
+        if bitisler:
+            ilk = datetime.fromtimestamp(min(bitisler) / 1000, TR).strftime("%d.%m %H:%M")
+            son_b = datetime.fromtimestamp(max(bitisler) / 1000, TR).strftime("%d.%m %H:%M")
+            print(f"  sayfa {sayfa}: {len(raffles)} cekilis, pencerede {penceredeki} (bitisler {ilk} - {son_b})")
+        # Siralamaya guvenmeden: son sayfaya kadar (en fazla 6 sayfa) hepsini al
+        if son or not raffles or len(raffles) < 50:
             break
         time.sleep(3)
     return hepsi, eksik
