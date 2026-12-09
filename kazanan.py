@@ -42,8 +42,8 @@ def _sade(t):
     return re.sub(r"[^a-z0-9]", "", str(t).lower())
 
 
-def bicimle(ad, r):
-    """Ornek: 'BLURB 1.hesap @Blurb_xyz 7 GTD + 18 FCFS'"""
+def bicimle(ad, r, cuzdan=None):
+    """Ornek: 'BLURB 1.hesap @Blurb_xyz 7 GTD + 18 FCFS cüzdan …fea7'"""
     isim = str(r.get("name") or r.get("slug") or "")
     url = str(r.get("twitterUrl") or "")
     kullanici = url.rstrip("/").split("?")[0].split("/")[-1] if url else ""
@@ -81,6 +81,8 @@ def bicimle(ad, r):
         parcalar.append("@" + kullanici)
     if tip:
         parcalar.append(tip)
+    if cuzdan:
+        parcalar.append("cüzdan …" + str(cuzdan)[-4:].upper())
     return " ".join(parcalar)
 
 
@@ -109,6 +111,54 @@ def proje_kaydet(projeler, ad, raffles):
         if x:
             xs.add(x)
     d["ids"], d["x"] = sorted(ids), sorted(xs)
+
+
+CUZDAN_SORGU_SINIRI = 12  # hesap basina saatte en fazla bu kadar cekilis sorgulanir (API: saatte 30)
+
+
+def tek_cekilis(key, slug):
+    url = "https://api.alphabot.app/v1/raffles/" + urllib.parse.quote(slug)
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}",
+                                               "User-Agent": "alphabot-kazanan"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return (json.load(r).get("data") or {})
+
+
+def cuzdan_ogren(projeler, ad, key, raffles):
+    """Kazanilan cekilislerde WL'nin hangi cuzdana dustugunu ogrenir (Firo icin)."""
+    bakilan = projeler.setdefault("_bakilan", {}).setdefault(ad, [])
+    bulunan = {}
+    sorgu = 0
+    for r in raffles:
+        slug = r.get("slug")
+        if not slug or slug in bakilan:
+            continue
+        if sorgu >= CUZDAN_SORGU_SINIRI:
+            print(f"{ad}: cuzdan ogrenme siniri doldu, kalanlar sonraki saatlerde")
+            break
+        sorgu += 1
+        try:
+            data = tek_cekilis(key, slug)
+        except urllib.error.HTTPError as e:
+            print(f"{ad}: {slug} sorgulanamadi (HTTP {e.code})")
+            if e.code == 429:
+                break
+            continue
+        except Exception as e:
+            print(f"{ad}: {slug} sorgulanamadi ({e})")
+            continue
+        entry = data.get("entry") or {}
+        mint = entry.get("mintAddress")
+        cekilis = data.get("raffle") or r
+        if mint:
+            firo.kazanan_ekle(projeler, ad, cekilis, mint)
+            bulunan[slug] = mint
+            print(f"{ad}: {slug} -> kazanan cuzdan {firo.kisa(mint)}")
+        else:
+            print(f"{ad}: {slug} -> cuzdan bilgisi yok")
+        bakilan.append(slug)
+        time.sleep(1)
+    return bulunan
 
 
 def mail_at(konu, govde):
@@ -158,6 +208,7 @@ def main():
     saat = datetime.now(timezone(timedelta(hours=3))).hour
     tam_tarama = (not projeler) or saat == 4  # ilk seferde ve her gece 04'te tum sayfalar
     yeniler, hatalar = [], []
+    kazanan_cuzdan = {}  # (hesap, slug) -> cuzdan adresi
     for ad, key in HESAPLAR:
         if not key:
             continue
@@ -171,6 +222,7 @@ def main():
             continue
         print(f"{ad}: {len(raffles)} kazanc listede")
         proje_kaydet(projeler, ad, raffles)
+        tum_kazanclar = list(raffles)
         if tam_tarama:
             sayfa = 1
             while not getattr(kazananlari_getir, "son_sayfa", True) and sayfa < 10:
@@ -181,8 +233,10 @@ def main():
                     print(f"{ad}: sayfa {sayfa} alinamadi: {e}")
                     break
                 proje_kaydet(projeler, ad, ek)
+                tum_kazanclar += ek
                 sayfa += 1
             print(f"{ad}: tam tarama {sayfa} sayfa")
+        kazanan_cuzdan.update({(ad, k): v for k, v in cuzdan_ogren(projeler, ad, key, tum_kazanclar).items()})
         bilinen = set(kayit.get(ad, []))
         for r in raffles:
             rid = str(r.get("_id") or r.get("id") or r.get("slug"))
@@ -207,8 +261,9 @@ def main():
         for ad, r in yeniler:
             isim = r.get("name") or r.get("slug") or "İsimsiz çekiliş"
             link = f"https://www.alphabot.app/{r.get('slug')}" if r.get("slug") else ""
-            satirlar.append(f"🏆 {bicimle(ad, r)}\n   {link}")
-        konu = f"🏆 Alphabot: {len(yeniler)} yeni kazanç!"
+            satirlar.append(f"🏆 {bicimle(ad, r, kazanan_cuzdan.get((ad, r.get('slug'))))}\n   {link}")
+        ad0, r0 = yeniler[0]
+        konu = f"🏆 {bicimle(ad0, r0, kazanan_cuzdan.get((ad0, r0.get('slug'))))}" + (f" (+{len(yeniler) - 1} kazanç daha)" if len(yeniler) > 1 else "") + datetime.now(timezone(timedelta(hours=3))).strftime(" – %d.%m %H:%M")
         mail_at(konu, "Tebrikler! Yeni kazançların:\n\n" + "\n\n".join(satirlar))
         print(f"{len(yeniler)} yeni kazanc mail ile bildirildi.")
         # Not defteri dosyasina ekle
@@ -217,7 +272,7 @@ def main():
             for ad, r in yeniler:
                 isim = r.get("name") or r.get("slug") or "İsimsiz çekiliş"
                 link = f"https://www.alphabot.app/{r.get('slug')}" if r.get("slug") else ""
-                f.write(f"{bicimle(ad, r)}\n")
+                f.write(f"{bicimle(ad, r, kazanan_cuzdan.get((ad, r.get('slug'))))}\n")
     else:
         print("Yeni kazanc yok.")
 
@@ -225,7 +280,8 @@ def main():
         json.dump(kayit, f, indent=1, sort_keys=True)
     with open(firo.DOSYA, "w") as f:
         json.dump(projeler, f, indent=1, sort_keys=True)
-    print("Firo: " + ", ".join(f"{a} {len(v.get('ids', []))} proje" for a, v in projeler.items()))
+    print("Firo: " + ", ".join(f"{a} {len((projeler.get('_cuzdan') or {}).get(a, {}))} proje/cuzdan kaydi"
+                               for a, _ in HESAPLAR))
     if not os.path.exists(NOT_DOSYASI):
         with open(NOT_DOSYASI, "w", encoding="utf-8") as f:
             f.write("ALPHABOT KAZANÇLARIM\n\n")
