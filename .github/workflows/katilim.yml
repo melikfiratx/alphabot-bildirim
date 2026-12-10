@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: katilim
@@ -29,3 +29,13 @@ jobs:
           ALPHABOT_KEY_FIREFOX: ${{ secrets.ALPHABOT_KEY_FIREFOX }}
           ALPHABOT_KEY_BRAVE: ${{ secrets.ALPHABOT_KEY_BRAVE }}
           CUZDANLAR: ${{ secrets.CUZDANLAR }}
+          
+      - name: Defteri kaydet
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add defter_link.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "defter_link.json guncelle"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
