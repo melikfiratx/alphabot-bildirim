@@ -1,29 +1,48 @@
 """
-Firo islemi (cuzdan bazli)
-- Bir hesabin bir CUZDANI bir projeden herhangi bir WL kazandiysa (GTD, FCFS, ne olursa),
-  o hesap o projenin yeni cekilislerine o cuzdanla DEGIL, kazanmamis bir cuzdanla katilir.
+Firo islemi (cuzdan bazli) + DEFTER sistemi
+- Bot her EVM cekilisine katilirken cuzdani KENDISI secer ve deftere yazar:
+  "bu hesap, bu cekilise, su cuzdanla girdi".
+- kazanan.py yeni bir kazanc gorunce deftere bakar; o cuzdanin o projeden kazandigini
+  kaydeder (mailde ve kazanclar.txt'de cuzdanin son 4 hanesi yazar).
+- Bir cuzdan bir projeden herhangi bir WL kazandiysa (GTD, FCFS, ne olursa) o hesap o
+  projenin yeni cekilislerine o cuzdanla DEGIL, diger cuzdanlarla katilir. Ayni projenin
+  cekilislerinde en az kullanilmis cuzdan secilir (girisler cuzdanlara dagilir).
 - Hesabin butun cuzdanlari o projeden kazandiysa o hesap atlanir.
-- Kazanan cuzdanlari kazanan.py ogrenir ve kazanilan_projeler.json icindeki "_cuzdan"
-  bolumune yazar. Cuzdanlar dosyada acik yazilmaz, sadece kisa ozetleri (hash) tutulur.
-- Hesaplarin cuzdan listesi GitHub secret'i CUZDANLAR'dan gelir. Ornek:
-      Chrome=0xaaa...,0xbbb...
-      Edge=0xccc...,0xddd...
+- Cuzdan listesi GitHub secret'i CUZDANLAR'dan gelir. Dosyalarda adresin kendisi degil,
+  sadece kisa ozeti (hash) ve son 4 hanesi tutulur.
 - Proje; Alphabot projectId'si VEYA X (Twitter) kullanici adiyla taninir.
 - Sadece EVM cekilislerinde calisir (Solana, Bitcoin vb. cekilislere karismaz).
+
+GERI ALMAK ICIN: asagidaki DEFTER_ACIK = True satirini DEFTER_ACIK = False yap.
+Bot o zaman cuzdan secmez, deftere yazmaz; Alphabot'un kendi Auto-rotate'i calisir.
 """
+import atexit
+import glob
 import hashlib
 import json
 import os
 import re
+import sys
+import time
+
+DEFTER_ACIK = True
 
 DOSYA = "kazanilan_projeler.json"
+DEFTER_DOSYA = {  # hangi bot hangi deftere yazar (ayri dosyalar: kayitlar cakismasin)
+    "alphabot_bildirim.py": "defter_kisa.json",
+    "katilim.py": "defter_link.json",
+    "gunluk.py": "defter_gunluk.json",
+    "kanal.py": "defter_kanal.json",
+}
+DEFTER_GUN = 30  # bu kadar gunden eski kayitlar silinir
 EVM_DISI = {"SOL", "SOLANA", "BTC", "BITCOIN", "ORDINALS", "ORDINAL", "SUI", "APT", "APTOS",
             "TON", "TRX", "TRON", "ADA", "CARDANO", "NEAR", "SEI", "INJ", "XRP", "DOGE", "STX"}
 
-# (hesap, slug) -> bu kayit icin secilen mintAddress (atla_mi doldurur, kayit_ol kullanir)
-SECIM = {}
-_SAYAC = {}
+SECIM = {}          # (hesap, slug) -> bu kayit icin secilen adres
+_yeni = {}          # bu calismada deftere yazilacaklar: {hesap: {slug: kayit}}
+_silinecek = set()  # (hesap, slug): kayit yapilmadi (zaten katilmisti vb.)
 _veri = None
+_defter = None
 
 
 def x_kullanici(url):
@@ -39,8 +58,11 @@ def garanti_mi(isim):
 
 
 def ozet(adres):
-    """Cuzdan adresinin kisa ozeti (dosyada acik adres tutmamak icin)."""
     return hashlib.sha256(str(adres).strip().lower().encode()).hexdigest()[:16]
+
+
+def son4(adres):
+    return str(adres or "")[-4:].upper()
 
 
 def kisa(adres):
@@ -57,8 +79,7 @@ def yukle():
 
 
 def cuzdanlar():
-    """{hesap: [adres, ...]} - CUZDANLAR secret'indan."""
-    # Bosluk ve satir sonlari onemsiz: "Chrome=" alt satirda da olsa, adres bolunmus da olsa okunur
+    """{hesap: [adres, ...]} - CUZDANLAR secret'indan (bosluk / satir sonu onemsiz)."""
     metin = re.sub(r"\s+", "", os.environ.get("CUZDANLAR", ""))
     sonuc = {}
     adlar = list(re.finditer(r"(Chrome|Edge|Firefox|Brave)=", metin, re.IGNORECASE))
@@ -92,59 +113,108 @@ def kazanan_ozetler(veri, hesap, r):
     return s
 
 
+# ---------------- Defter ----------------
+def defter_hepsi():
+    """Butun defter dosyalari birlesik: {hesap: {slug: kayit}}"""
+    global _defter
+    if _defter is None:
+        _defter = {}
+        for yol in sorted(glob.glob("defter_*.json")):
+            try:
+                with open(yol) as f:
+                    d = json.load(f)
+            except (OSError, json.JSONDecodeError):
+                continue
+            for h, kayitlar in d.items():
+                if isinstance(kayitlar, dict):
+                    _defter.setdefault(h, {}).update(kayitlar)
+    return _defter
+
+
+def defter_bul(hesap, slug):
+    return (defter_hepsi().get(hesap) or {}).get(slug)
+
+
+def defter_sil(hesap, slug):
+    """Kayit olmadiysa (zaten katilmisti, hata vb.) deftere yazilan secimi geri al."""
+    if (_yeni.get(hesap) or {}).pop(slug, None) is not None:
+        _silinecek.add((hesap, slug))
+
+
+def _kullanim(hesap, anahtarlar):
+    """Bu projede hangi cuzdan kac kez kullanildi (defter + bu calisma)."""
+    sayac = {}
+    for kayitlar in (defter_hepsi().get(hesap) or {}, _yeni.get(hesap) or {}):
+        for k in kayitlar.values():
+            if set(k.get("p") or []) & set(anahtarlar):
+                sayac[k.get("o")] = sayac.get(k.get("o"), 0) + 1
+    return sayac
+
+
+def _defteri_kaydet():
+    dosya = DEFTER_DOSYA.get(os.path.basename(sys.argv[0] or ""))
+    if not dosya:
+        return
+    try:
+        with open(dosya) as f:
+            d = json.load(f)
+    except (OSError, json.JSONDecodeError):
+        d = {}
+    for h, kayitlar in _yeni.items():
+        d.setdefault(h, {}).update(kayitlar)
+    for h, s in _silinecek:
+        if (h, s) not in {(hh, ss) for hh, kk in _yeni.items() for ss in kk}:
+            (d.get(h) or {}).pop(s, None)
+    sinir = time.time() - DEFTER_GUN * 86400
+    for h in list(d):
+        d[h] = {s: k for s, k in d[h].items() if k.get("t", 0) >= sinir}
+    with open(dosya, "w") as f:
+        json.dump(d, f, indent=0, sort_keys=True)
+
+
+atexit.register(_defteri_kaydet)
+
+
+# ---------------- Karar ----------------
 def atla_mi(veri, hesap, r):
     """r: cekilis verisi. True = bu hesap bu cekilise girmesin.
-    Kazanmamis bir cuzdan varsa onu SECIM'e yazar ve False dondurur."""
+    Girecekse kullanilacak cuzdani SECIM'e yazar ve False dondurur."""
     global _veri
-    if not r:
+    if not r or not DEFTER_ACIK:
         return False
-    if veri is None or not veri:
+    if not veri:
         if _veri is None:
             _veri = yukle()
         veri = _veri
-    zincir = str(r.get("blockchain") or "ETH").upper()
-    if zincir in EVM_DISI:
+    if str(r.get("blockchain") or "ETH").upper() in EVM_DISI:
         return False
-    kazanan = kazanan_ozetler(veri, hesap, r)
-    if not kazanan:
-        return False  # bu projeden bu hesabin kazanan cuzdani yok: normal katil
     liste = CUZDANLAR.get(hesap) or []
-    if not liste:
-        print(f"[firo] {hesap}: CUZDANLAR'da cuzdan listesi yok, normal katiliyor")
-        return False
-    bos = [a for a in liste if ozet(a) not in kazanan]
     slug = r.get("slug")
+    if not liste or not slug:
+        return False  # cuzdan listesi yok: Alphabot'un kendi secimi
+    if (hesap, slug) in SECIM:
+        return False  # tekrar denemelerde ayni cuzdan
+    kazanan = kazanan_ozetler(veri, hesap, r)
+    bos = [a for a in liste if ozet(a) not in kazanan]
     if not bos:
         print(f"[firo] {hesap} {slug}: butun cuzdanlar bu projeden kazanmis, atlaniyor")
         return True
-    if (hesap, slug) in SECIM:
-        return False  # bu cekilis icin zaten secildi (tekrar denemelerde ayni cuzdan)
-    # Ayni projenin farkli cekilisleri farkli cuzdanlara dagilsin: ayni turda sirayla,
-    # baslangic noktasi cekilise gore degisir.
-    pkey = (hesap, (proje_anahtarlari(r) or [slug])[0])
-    if pkey not in _SAYAC:
-        _SAYAC[pkey] = int(hashlib.sha256(str(slug).encode()).hexdigest(), 16)
-    sira = _SAYAC[pkey] % len(bos)
-    _SAYAC[pkey] += 1
-    adres = bos[sira]
-    if slug:
-        SECIM[(hesap, slug)] = adres
-    print(f"[firo] {hesap} {slug}: kazanan cuzdan(lar) atlandi, {kisa(adres)} ile katilacak")
+    anahtarlar = proje_anahtarlari(r) or ["s:" + slug]
+    sayac = _kullanim(hesap, anahtarlar)
+    baslangic = int(hashlib.sha256(slug.encode()).hexdigest(), 16) % len(bos)
+    sira = sorted(range(len(bos)),
+                  key=lambda i: (sayac.get(ozet(bos[i]), 0), (i - baslangic) % len(bos)))
+    adres = bos[sira[0]]
+    SECIM[(hesap, slug)] = adres
+    _yeni.setdefault(hesap, {})[slug] = {"o": ozet(adres), "s": son4(adres), "p": anahtarlar,
+                                         "t": int(time.time())}
+    not_ = f" ({len(kazanan)} kazanan cuzdan atlandi)" if kazanan else ""
+    print(f"[firo] {hesap} {slug}: {kisa(adres)} ile katilacak{not_}")
     return False
 
 
 def secilen_cuzdan(hesap, slug):
     return SECIM.get((hesap, slug))
-
-
-def kazanan_ekle(veri, hesap, r, mint_adres):
-    """kazanan.py kullanir: bu hesabin bu cuzdani bu projeden kazandi."""
-    d = veri.setdefault("_cuzdan", {}).setdefault(hesap, {})
-    o = ozet(mint_adres)
-    for k in proje_anahtarlari(r):
-        liste = d.setdefault(k, [])
-        if o not in liste:
-            liste.append(o)
 
 
 def govde(hesaplar, api_key, slug):
@@ -155,3 +225,26 @@ def govde(hesaplar, api_key, slug):
     if mint:
         g["mintAddress"] = mint
     return g
+
+
+_ilk_sonuc = set()
+
+
+def sonuc_bildir(hesaplar, api_key, slug, durum):
+    """kayit_ol sonucu. ILK denemede 'zaten' geldiyse hesap bu cekilise daha once (belki baska
+    cuzdanla) girmis demektir: secimi deftere yazma. Sonraki denemelerdeki 'zaten' bizim kaydimizdir."""
+    hesap = next((ad for ad, k in hesaplar if k == api_key), None)
+    if not hesap or (hesap, slug) in _ilk_sonuc:
+        return
+    _ilk_sonuc.add((hesap, slug))
+    if durum == "zaten":
+        defter_sil(hesap, slug)
+
+
+def kazanan_ekle_ozet(veri, hesap, r, oz):
+    """kazanan.py: bu hesabin bu cuzdani (ozet) bu projeden kazandi."""
+    d = veri.setdefault("_cuzdan", {}).setdefault(hesap, {})
+    for k in proje_anahtarlari(r):
+        liste = d.setdefault(k, [])
+        if oz not in liste:
+            liste.append(oz)
