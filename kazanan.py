@@ -113,75 +113,25 @@ def proje_kaydet(projeler, ad, raffles):
     d["ids"], d["x"] = sorted(ids), sorted(xs)
 
 
-CUZDAN_SORGU_SINIRI = 12  # hesap basina saatte en fazla bu kadar cekilis sorgulanir (API: saatte 30)
-
-
-def tek_cekilis(key, slug):
-    url = "https://api.alphabot.app/v1/raffles/" + urllib.parse.quote(slug)
-    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}",
-                                               "User-Agent": "alphabot-kazanan"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return (json.load(r).get("data") or {})
-
-
-def _yapi(obj, derinlik=0):
-    """Cevabin sadece alan adlarini ve turlerini yazar (degerleri yazmaz; loglar herkese acik)."""
-    if isinstance(obj, dict):
-        if derinlik >= 2:
-            return "{...}"
-        return "{" + ", ".join(f"{k}: {_yapi(v, derinlik + 1)}" for k, v in obj.items()) + "}"
-    if isinstance(obj, list):
-        return f"[{len(obj)} oge" + (f": {_yapi(obj[0], derinlik + 1)}" if obj and derinlik < 2 else "") + "]"
-    return type(obj).__name__
-
-
-def _mint_bul(data):
-    """Cevapta bu kullanicinin giris cuzdanini arar."""
-    for yer in (data.get("entry"), (data.get("raffle") or {}).get("entry"), data.get("userEntry")):
-        if isinstance(yer, dict) and yer.get("mintAddress"):
-            return yer["mintAddress"]
-    return None
-
-
-def cuzdan_ogren(projeler, ad, key, raffles):
-    """Kazanilan cekilislerde WL'nin hangi cuzdana dustugunu ogrenir (Firo icin)."""
-    projeler.pop("_bakilan", None)  # eski (hatali) kayit
-    bakilan = projeler.setdefault("_bakilan2", {}).setdefault(ad, [])
-    bilgisiz = projeler.setdefault("_bilgisiz", {}).setdefault(ad, {})
+def cuzdan_ogren(projeler, ad, raffles):
+    """Defter sistemi: kazanilan cekiliste bot hangi cuzdanla girdiyse onu kaydeder.
+    {slug: son 4 hane} dondurur (mail ve kazanclar.txt icin)."""
+    projeler.pop("_bakilan", None)  # eski denemeden kalanlar
+    projeler.pop("_bakilan2", None)
+    projeler.pop("_bilgisiz", None)
     bulunan = {}
-    sorgu, yapi_yazildi = 0, 0
     for r in raffles:
         slug = r.get("slug")
-        if not slug or slug in bakilan or bilgisiz.get(slug, 0) >= 3:
+        kayit = firo.defter_bul(ad, slug) if slug else None
+        if not kayit:
             continue
-        if sorgu >= CUZDAN_SORGU_SINIRI:
-            print(f"{ad}: cuzdan ogrenme siniri doldu, kalanlar sonraki saatlerde")
-            break
-        sorgu += 1
-        try:
-            data = tek_cekilis(key, slug)
-        except urllib.error.HTTPError as e:
-            print(f"{ad}: {slug} sorgulanamadi (HTTP {e.code})")
-            if e.code == 429:
-                break
-            continue
-        except Exception as e:
-            print(f"{ad}: {slug} sorgulanamadi ({e})")
-            continue
-        mint = _mint_bul(data)
-        cekilis = data.get("raffle") or r
-        if mint:
-            firo.kazanan_ekle(projeler, ad, cekilis, mint)
-            bulunan[slug] = mint
-            bakilan.append(slug)
-            print(f"{ad}: {slug} -> kazanan cuzdan {firo.kisa(mint)}")
-        else:
-            bilgisiz[slug] = bilgisiz.get(slug, 0) + 1
-            print(f"{ad}: {slug} -> cuzdan bilgisi yok")
-            if yapi_yazildi < 1:
-                yapi_yazildi += 1
-                print(f"  [tani] cevap yapisi: {_yapi(data)}")
-        time.sleep(1)
+        firo.kazanan_ekle_ozet(projeler, ad, r, kayit.get("o"))
+        # defterdeki proje anahtarlari da eklensin (cekilis verisinde eksik olabilir)
+        d = projeler["_cuzdan"][ad]
+        for k in kayit.get("p") or []:
+            if kayit.get("o") not in d.setdefault(k, []):
+                d[k].append(kayit.get("o"))
+        bulunan[slug] = kayit.get("s")
     return bulunan
 
 
@@ -260,7 +210,7 @@ def main():
                 tum_kazanclar += ek
                 sayfa += 1
             print(f"{ad}: tam tarama {sayfa} sayfa")
-        kazanan_cuzdan.update({(ad, k): v for k, v in cuzdan_ogren(projeler, ad, key, tum_kazanclar).items()})
+        kazanan_cuzdan.update({(ad, k): v for k, v in cuzdan_ogren(projeler, ad, tum_kazanclar).items()})
         bilinen = set(kayit.get(ad, []))
         for r in raffles:
             rid = str(r.get("_id") or r.get("id") or r.get("slug"))
