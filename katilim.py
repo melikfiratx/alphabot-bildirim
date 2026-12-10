@@ -63,6 +63,12 @@ def mesaj_at(metin):
 # ---------------- Alphabot ----------------
 def kayit_ol(api_key, slug):
     """(durum, aciklama) dondurur. durum: 'ok' | 'zaten' | 'hata'"""
+    sonuc = _kayit_ol(api_key, slug)
+    firo.sonuc_bildir(HESAPLAR, api_key, slug, sonuc[0])  # defter: kayit olmadiysa secimi yazma
+    return sonuc
+
+
+def _kayit_ol(api_key, slug):
     req = urllib.request.Request(
         "https://api.alphabot.app/v1/register",
         data=json.dumps(firo.govde(HESAPLAR, api_key, slug)).encode(),
@@ -162,12 +168,6 @@ def tek_cekilis(slug, api_key):
         print(f"[firo {slug}] {e}")
         return None
     data = cevap.get("data") or {}
-    if isinstance(data, dict):
-        # [tani] cevapta kullanicinin girisi (entry) var mi? Sadece alan adlari yazilir.
-        entry = data.get("entry")
-        print(f"[tani {slug}] ust alanlar: {sorted(data.keys())}; entry: "
-              + (f"{sorted(entry.keys())}, mintAddress var: {bool(entry.get('mintAddress'))}"
-                 if isinstance(entry, dict) else type(entry).__name__))
     if isinstance(data, dict) and isinstance(data.get("raffle"), dict):
         data = data["raffle"]
     return data if isinstance(data, dict) else None
