@@ -1,1 +1,46 @@
-{}
+{
+"Brave": {
+"broke-9x-wl-swklp7": {
+"o": "356afcd42bc8fa73",
+"p": [
+"p:6b17817cd616a771c5d32f7d",
+"x:brokepilled"
+],
+"s": "44E6",
+"t": 1796872233
+}
+},
+"Chrome": {
+"broke-9x-wl-swklp7": {
+"o": "fc76f1bbdcb1c6d7",
+"p": [
+"p:6b17817cd616a771c5d32f7d",
+"x:brokepilled"
+],
+"s": "6A25",
+"t": 1796872227
+}
+},
+"Edge": {
+"broke-9x-wl-swklp7": {
+"o": "d1df3d36ec14f219",
+"p": [
+"p:6b17817cd616a771c5d32f7d",
+"x:brokepilled"
+],
+"s": "128E",
+"t": 1796872229
+}
+},
+"Firefox": {
+"broke-9x-wl-swklp7": {
+"o": "004833a032802d23",
+"p": [
+"p:6b17817cd616a771c5d32f7d",
+"x:brokepilled"
+],
+"s": "6BFE",
+"t": 1796872231
+}
+}
+}
