@@ -21,10 +21,17 @@ KULLANICI_RE = re.compile(r"@([A-Za-z0-9_]{2,15})")
 
 # ---------------- Telegram ----------------
 def tg(method, params):
+    """Telegram'a istek; anlik baglanti kopmalarinda 3 kez yeniden dener."""
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/{method}"
     body = urllib.parse.urlencode(params).encode()
-    with urllib.request.urlopen(urllib.request.Request(url, data=body), timeout=40) as r:
-        return json.load(r)
+    for deneme in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, data=body), timeout=40) as r:
+                return json.load(r)
+        except Exception:
+            if deneme == 2:
+                raise
+            time.sleep(3)
 
 
 def mesaj_at(metin):
@@ -75,7 +82,6 @@ def dinle():
         print("Yeni mesaj yok.")
         return
     son_id = max(u["update_id"] for u in guncellemeler)
-    tg("getUpdates", {"offset": son_id + 1, "timeout": 0})  # okundu say
     metinler = []
     for u in guncellemeler:
         msg = u.get("message") or u.get("edited_message") or {}
@@ -87,6 +93,8 @@ def dinle():
         metinler.append(metin)
     if metinler:
         mesaj_at(eslestir(metinler))
+    # Cevap gittikten SONRA okundu say (hata olursa mesaj kaybolmaz, sonraki tur tekrar dener)
+    tg("getUpdates", {"offset": son_id + 1, "timeout": 0})
 
 
 # ---------------- 2) Alphabot takvimi (gunluk) ----------------
