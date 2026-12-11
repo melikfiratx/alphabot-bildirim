@@ -27,7 +27,8 @@
    "6af60f3203a602e8dd9d096d",
    "6af8c36fcdb3213ac76bc70e",
    "6afb692798391ee9a9f102e3",
-   "6b04626af734b68e79a27619"
+   "6b04626af734b68e79a27619",
+   "6b0f8a7f0803d8b44c2dd92a"
   ],
   "x": [
    "8bitshood",
@@ -45,6 +46,7 @@
    "frostywaddle_rh",
    "gleeculture",
    "grimveil_nft",
+   "hihidotfamily",
    "hyperhaulio",
    "lamoryant",
    "linid_nft",
@@ -394,11 +396,17 @@
  },
  "_cuzdan": {
   "Brave": {
+   "p:6b0f8a7f0803d8b44c2dd92a": [
+    "ef95bf383cd6a407"
+   ],
    "p:6b16f8337ee0d18c45a57072": [
     "356afcd42bc8fa73"
    ],
    "x:hiddenokapis": [
     "356afcd42bc8fa73"
+   ],
+   "x:hihidotfamily": [
+    "ef95bf383cd6a407"
    ]
   },
   "Chrome": {
@@ -407,6 +415,9 @@
    ],
    "p:6b0467b1a2327826ec3dbc71": [
     "61bf6533dbdd8fe0"
+   ],
+   "p:6b0f8a7f0803d8b44c2dd92a": [
+    "42d534440cc08919"
    ],
    "p:6b16f8337ee0d18c45a57072": [
     "fc76f1bbdcb1c6d7"
@@ -417,11 +428,17 @@
    "x:hiddenokapis": [
     "fc76f1bbdcb1c6d7"
    ],
+   "x:hihidotfamily": [
+    "42d534440cc08919"
+   ],
    "x:theunseenanons": [
     "61bf6533dbdd8fe0"
    ]
   },
   "Edge": {
+   "p:6b0f8a7f0803d8b44c2dd92a": [
+    "ebda8c628e1a2c3d"
+   ],
    "p:6b16f8337ee0d18c45a57072": [
     "d1df3d36ec14f219"
    ],
@@ -433,6 +450,23 @@
    ],
    "x:hiddenokapis": [
     "d1df3d36ec14f219"
+   ],
+   "x:hihidotfamily": [
+    "ebda8c628e1a2c3d"
+   ]
+  },
+  "Firefox": {
+   "p:6aec7e2e024a0fa02819af6c": [
+    "71e54533a238e61b"
+   ],
+   "p:6b0f8a7f0803d8b44c2dd92a": [
+    "71e54533a238e61b"
+   ],
+   "x:alphapilot_": [
+    "71e54533a238e61b"
+   ],
+   "x:hihidotfamily": [
+    "71e54533a238e61b"
    ]
   }
  }
