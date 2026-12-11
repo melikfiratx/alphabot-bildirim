@@ -393,6 +393,14 @@
   ]
  },
  "_cuzdan": {
+  "Brave": {
+   "p:6b16f8337ee0d18c45a57072": [
+    "356afcd42bc8fa73"
+   ],
+   "x:hiddenokapis": [
+    "356afcd42bc8fa73"
+   ]
+  },
   "Chrome": {
    "p:68167f956f1983ac888cd9ee": [
     "fc76f1bbdcb1c6d7"
@@ -400,11 +408,31 @@
    "p:6b0467b1a2327826ec3dbc71": [
     "61bf6533dbdd8fe0"
    ],
+   "p:6b16f8337ee0d18c45a57072": [
+    "fc76f1bbdcb1c6d7"
+   ],
    "x:beadphrase": [
+    "fc76f1bbdcb1c6d7"
+   ],
+   "x:hiddenokapis": [
     "fc76f1bbdcb1c6d7"
    ],
    "x:theunseenanons": [
     "61bf6533dbdd8fe0"
+   ]
+  },
+  "Edge": {
+   "p:6b16f8337ee0d18c45a57072": [
+    "d1df3d36ec14f219"
+   ],
+   "p:6b17817cd616a771c5d32f7d": [
+    "6b5afa75f33eb121"
+   ],
+   "x:brokepilled": [
+    "6b5afa75f33eb121"
+   ],
+   "x:hiddenokapis": [
+    "d1df3d36ec14f219"
    ]
   }
  }
