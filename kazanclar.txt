@@ -279,3 +279,4 @@ hihidotfamily 2.hesap @hihidotfamily FCFS cüzdan …6588
 alphapilot 3.hesap @alphapilot_ WL cüzdan …EEB8
 hihidotfamily 3.hesap @hihidotfamily FCFS cüzdan …EEB8
 hihidotfamily 4.hesap @hihidotfamily GTD cüzdan …F83A
+thenativestack 4.hesap @thenativestack 6x GTD and 7x FCFS cüzdan …F83A
