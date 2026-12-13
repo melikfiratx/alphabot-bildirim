@@ -282,3 +282,6 @@ hihidotfamily 4.hesap @hihidotfamily GTD cüzdan …F83A
 thenativestack 4.hesap @thenativestack 6x GTD and 7x FCFS cüzdan …F83A
 fellas5050 2.hesap @fellas5050 12x GTD and 30x FCFS cüzdan …B5DE
 Robinbats Club 3.hesap @robinbatsclub 12x WL cüzdan …2FB2
+TheTiredFun 2.hesap @thetiredfun FCFS cüzdan …4DEE
+TIRED.FUN 2.hesap @thetiredfun FCFS cüzdan …C1AA
+TIRED.FUN 3.hesap @thetiredfun FCFS cüzdan …73C8
