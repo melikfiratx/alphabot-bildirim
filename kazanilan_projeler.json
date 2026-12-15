@@ -28,6 +28,7 @@
    "6af8c36fcdb3213ac76bc70e",
    "6afb692798391ee9a9f102e3",
    "6b04626af734b68e79a27619",
+   "6b0f30bc620bbdd717d93203",
    "6b0f8a7f0803d8b44c2dd92a"
   ],
   "x": [
@@ -56,6 +57,7 @@
    "moaicrew_rh",
    "monadsters",
    "nuloraio",
+   "nylum_xyz",
    "playfarmrh",
    "rockstargames",
    "sharkzuki",
@@ -403,6 +405,12 @@
  },
  "_cuzdan": {
   "Brave": {
+   "p:6b0405763422a0f41ca6f180": [
+    "ef95bf383cd6a407"
+   ],
+   "p:6b0f30bc620bbdd717d93203": [
+    "d73f9cfa04dfa161"
+   ],
    "p:6b0f8a7f0803d8b44c2dd92a": [
     "ef95bf383cd6a407"
    ],
@@ -415,6 +423,9 @@
    "p:6b1d88b883fd398a9f4d95a0": [
     "66ba683d9e376025"
    ],
+   "x:chippiesnfts": [
+    "ef95bf383cd6a407"
+   ],
    "x:hiddenokapis": [
     "356afcd42bc8fa73"
    ],
@@ -423,6 +434,9 @@
    ],
    "x:nolimitbnb": [
     "66ba683d9e376025"
+   ],
+   "x:nylum_xyz": [
+    "d73f9cfa04dfa161"
    ],
    "x:thenativestack": [
     "ef95bf383cd6a407"
