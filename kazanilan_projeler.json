@@ -407,6 +407,12 @@
  },
  "_cuzdan": {
   "Brave": {
+   "p:6a8dcc58489143b402daf832": [
+    "66ba683d9e376025"
+   ],
+   "p:6af5dd0dca9e8ec88405fee6": [
+    "a7af296f7e4b8c74"
+   ],
    "p:6b0405763422a0f41ca6f180": [
     "ef95bf383cd6a407"
    ],
@@ -426,6 +432,9 @@
     "d73f9cfa04dfa161"
    ],
    "p:6b1d88b883fd398a9f4d95a0": [
+    "66ba683d9e376025"
+   ],
+   "x:ama_protocol": [
     "66ba683d9e376025"
    ],
    "x:chippiesnfts": [
@@ -448,14 +457,23 @@
    ],
    "x:thenativestack": [
     "ef95bf383cd6a407"
+   ],
+   "x:vapi_network": [
+    "a7af296f7e4b8c74"
    ]
   },
   "Chrome": {
    "p:68167f956f1983ac888cd9ee": [
     "fc76f1bbdcb1c6d7"
    ],
+   "p:6a8dcc58489143b402daf832": [
+    "42d534440cc08919"
+   ],
    "p:6aadb417aface11be3d2f812": [
     "61bf6533dbdd8fe0"
+   ],
+   "p:6af5dd0dca9e8ec88405fee6": [
+    "37acef408f718dee"
    ],
    "p:6b0467b1a2327826ec3dbc71": [
     "61bf6533dbdd8fe0"
@@ -471,6 +489,9 @@
    ],
    "p:6b16f8337ee0d18c45a57072": [
     "fc76f1bbdcb1c6d7"
+   ],
+   "x:ama_protocol": [
+    "42d534440cc08919"
    ],
    "x:beadphrase": [
     "fc76f1bbdcb1c6d7"
@@ -490,11 +511,17 @@
    "x:theunseenanons": [
     "61bf6533dbdd8fe0"
    ],
+   "x:vapi_network": [
+    "37acef408f718dee"
+   ],
    "x:wizdomnft_rh": [
     "61bf6533dbdd8fe0"
    ]
   },
   "Edge": {
+   "p:6af5dd0dca9e8ec88405fee6": [
+    "2d8b9539a22d6484"
+   ],
    "p:6afca148fad91cefaf74635f": [
     "6b5afa75f33eb121",
     "e2ded2afc52da222"
@@ -532,11 +559,20 @@
    "x:thetiredfun": [
     "6b5afa75f33eb121",
     "e2ded2afc52da222"
+   ],
+   "x:vapi_network": [
+    "2d8b9539a22d6484"
    ]
   },
   "Firefox": {
+   "p:6a8dcc58489143b402daf832": [
+    "71e54533a238e61b"
+   ],
    "p:6aec7e2e024a0fa02819af6c": [
     "71e54533a238e61b"
+   ],
+   "p:6af5dd0dca9e8ec88405fee6": [
+    "4fa028ab65c8c88d"
    ],
    "p:6afca148fad91cefaf74635f": [
     "ac42b31d3511e5f5"
@@ -550,6 +586,9 @@
    "x:alphapilot_": [
     "71e54533a238e61b"
    ],
+   "x:ama_protocol": [
+    "71e54533a238e61b"
+   ],
    "x:hihidotfamily": [
     "71e54533a238e61b"
    ],
@@ -558,6 +597,9 @@
    ],
    "x:thetiredfun": [
     "ac42b31d3511e5f5"
+   ],
+   "x:vapi_network": [
+    "4fa028ab65c8c88d"
    ]
   }
  }

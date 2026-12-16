@@ -75,7 +75,9 @@
   "6b204fdb28be235c331caa25",
   "6b20575528be235c331cac22",
   "6b205eaa28be235c331cadfa",
-  "6b20eb4d78904a196186481a"
+  "6b20eb4d78904a196186481a",
+  "6b210ca106766cc5bf4cc9b4",
+  "6b210da806766cc5bf4cc9f5"
  ],
  "Chrome": [
   "6a858ed0e7cc82ab6404ab9f",
@@ -184,7 +186,9 @@
   "6b1c2c9ce0dac417ef4eb44c",
   "6b1dd5a41843b17029ab99be",
   "6b204fdb28be235c331caa25",
-  "6b2055ef28be235c331cabd8"
+  "6b2055ef28be235c331cabd8",
+  "6b210ca106766cc5bf4cc9b4",
+  "6b210da806766cc5bf4cc9f5"
  ],
  "Edge": [
   "69033f02e0264b0a4fe7bbf8",
@@ -300,7 +304,8 @@
   "6b1d262fd3ca0b23dfed58f5",
   "6b1d5f3b83fd398a9f4d8e2f",
   "6b1d618383fd398a9f4d8e95",
-  "6b204fdb28be235c331caa25"
+  "6b204fdb28be235c331caa25",
+  "6b210ca106766cc5bf4cc9b4"
  ],
  "Firefox": [
   "68b60115dcee3ce7d191e95b",
@@ -407,6 +412,8 @@
   "6b1c2c9ce0dac417ef4eb44c",
   "6b1c2ddd592e570278b31d18",
   "6b1d25ac1843b17029ab755c",
-  "6b1d5f6483fd398a9f4d8e4e"
+  "6b1d5f6483fd398a9f4d8e4e",
+  "6b210ca106766cc5bf4cc9b4",
+  "6b210da806766cc5bf4cc9f5"
  ]
 }

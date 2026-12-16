@@ -294,3 +294,10 @@ Chippies 4.hesap @chippiesnfts FCFS cüzdan …F83A
 Nylum 4.hesap @nylum_xyz GTD cüzdan …D2DE
 ORDCRAFT 4.hesap @ordcraft_world WL
 G00z NFT 4.hesap @g00z_nft GTD cüzdan …D2DE
+ama_protocol 1.hesap @ama_protocol cüzdan …F8E1
+vAPI Network 1.hesap @vapi_network cüzdan …9DB7
+vAPI Network 2.hesap @vapi_network cüzdan …D988
+ama_protocol 3.hesap @ama_protocol cüzdan …EEB8
+vAPI Network 3.hesap @vapi_network cüzdan …896B
+ama_protocol 4.hesap @ama_protocol cüzdan …2964
+vAPI Network 4.hesap @vapi_network cüzdan …90B4
