@@ -29,7 +29,8 @@
    "6afb692798391ee9a9f102e3",
    "6b04626af734b68e79a27619",
    "6b0f30bc620bbdd717d93203",
-   "6b0f8a7f0803d8b44c2dd92a"
+   "6b0f8a7f0803d8b44c2dd92a",
+   "6b185c51b040da2f25a05867"
   ],
   "x": [
    "8bitshood",
@@ -46,6 +47,7 @@
    "elysiumpunks",
    "fomopoly_rh",
    "frostywaddle_rh",
+   "g00z_nft",
    "gleeculture",
    "grimveil_nft",
    "hihidotfamily",
@@ -420,11 +422,17 @@
    "p:6b16f8337ee0d18c45a57072": [
     "356afcd42bc8fa73"
    ],
+   "p:6b185c51b040da2f25a05867": [
+    "d73f9cfa04dfa161"
+   ],
    "p:6b1d88b883fd398a9f4d95a0": [
     "66ba683d9e376025"
    ],
    "x:chippiesnfts": [
     "ef95bf383cd6a407"
+   ],
+   "x:g00z_nft": [
+    "d73f9cfa04dfa161"
    ],
    "x:hiddenokapis": [
     "356afcd42bc8fa73"
