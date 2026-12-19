@@ -308,3 +308,6 @@ ordemworld 1.hesap @ordemworld FCFS cüzdan …D6EA
 ordemworld 2.hesap @ordemworld FCFS cüzdan …B163
 ordemworld 3.hesap @ordemworld FCFS cüzdan …6E6D
 ordemworld 4.hesap @ordemworld FCFS cüzdan …CE2F
+
+strays @0xstraysnft 1e1d fcfs wl 
+
