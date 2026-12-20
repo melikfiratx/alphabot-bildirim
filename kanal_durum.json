@@ -3,7 +3,7 @@
   "forum": true,
   "hash": -2973985801660215867,
   "id": 3134527382,
-  "son_id": 38487
+  "son_id": 38525
  },
  "House": {
   "forum": false,
@@ -33,6 +33,8 @@
   "heathside-x-alphapilot-gtd-airdrop-w8iqfe",
   "heathside-x-alphapilot-gtd-free-mint-lmdpoj",
   "heathside-x-tiredfun-fcfs-ubbqai",
-  "heathside-x-tiredfun-gtd-t4uwwy"
+  "heathside-x-tiredfun-gtd-t4uwwy",
+  "heathside-x-aerohood-fcfs-etwqlp",
+  "heathside-x-aerohood-gtd-expi3f"
  ]
 }
