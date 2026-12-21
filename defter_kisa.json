@@ -351,6 +351,15 @@
 "s": "D2DE",
 "t": 1797621937
 },
+"ordica-x-sector7evens-2-gtd-swnlsd": {
+"o": "356afcd42bc8fa73",
+"p": [
+"p:6b245147e0a211ee683f1bda",
+"x:sector_7s"
+],
+"s": "44E6",
+"t": 1797863152
+},
 "pac-3f927151-d6cc-4c4b-910e-a28c2b43abe3": {
 "o": "ef95bf383cd6a407",
 "p": [
@@ -955,6 +964,15 @@
 ],
 "s": "7551",
 "t": 1797621934
+},
+"ordica-x-sector7evens-2-gtd-swnlsd": {
+"o": "fc76f1bbdcb1c6d7",
+"p": [
+"p:6b245147e0a211ee683f1bda",
+"x:sector_7s"
+],
+"s": "6A25",
+"t": 1797863148
 },
 "pac-3f927151-d6cc-4c4b-910e-a28c2b43abe3": {
 "o": "68f7c07070626b2d",
@@ -1561,6 +1579,15 @@
 "s": "FEA7",
 "t": 1797621935
 },
+"ordica-x-sector7evens-2-gtd-swnlsd": {
+"o": "d1df3d36ec14f219",
+"p": [
+"p:6b245147e0a211ee683f1bda",
+"x:sector_7s"
+],
+"s": "128E",
+"t": 1797863150
+},
 "pac-3f927151-d6cc-4c4b-910e-a28c2b43abe3": {
 "o": "6b5afa75f33eb121",
 "p": [
@@ -2165,6 +2192,15 @@
 ],
 "s": "73C8",
 "t": 1797621936
+},
+"ordica-x-sector7evens-2-gtd-swnlsd": {
+"o": "004833a032802d23",
+"p": [
+"p:6b245147e0a211ee683f1bda",
+"x:sector_7s"
+],
+"s": "6BFE",
+"t": 1797863151
 },
 "pac-3f927151-d6cc-4c4b-910e-a28c2b43abe3": {
 "o": "f4d2a2673b5882af",
