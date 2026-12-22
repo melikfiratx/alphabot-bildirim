@@ -30,7 +30,8 @@
    "6b04626af734b68e79a27619",
    "6b0f30bc620bbdd717d93203",
    "6b0f8a7f0803d8b44c2dd92a",
-   "6b185c51b040da2f25a05867"
+   "6b185c51b040da2f25a05867",
+   "6b2658d1904689f03d6df271"
   ],
   "x": [
    "8bitshood",
@@ -52,6 +53,7 @@
    "grimveil_nft",
    "hihidotfamily",
    "hyperhaulio",
+   "inkubit_nft",
    "lamoryant",
    "linid_nft",
    "lutra_hl",
@@ -446,6 +448,9 @@
    "p:6b22c5d430c96b3bf70b89d6": [
     "801124eee1563281"
    ],
+   "p:6b2658d1904689f03d6df271": [
+    "356afcd42bc8fa73"
+   ],
    "x:aerohoodclub": [
     "801124eee1563281"
    ],
@@ -463,6 +468,9 @@
    ],
    "x:hihidotfamily": [
     "ef95bf383cd6a407"
+   ],
+   "x:inkubit_nft": [
+    "356afcd42bc8fa73"
    ],
    "x:nolimitbnb": [
     "66ba683d9e376025",
