@@ -338,3 +338,7 @@ dLife ∞ 4.hesap @dlifexyz GTD cüzdan …F83A
 vAPI 1.hesap @vapi_network cüzdan …D6EA
 ORDICA roninichizoku 1.hesap @roninichizoku FCFS cüzdan …F8E1
 ORDICA roninichizoku 4.hesap @roninichizoku FCFS cüzdan …2964
+ORDICA inkshadeshq 1.hesap @inkshadeshq FCFS cüzdan …D6EA
+ORDICA 1secbefore 2.hesap @1secbefore GTD cüzdan …A451
+ORDICA inkshadeshq 2.hesap @inkshadeshq GTD cüzdan …D988
+ORDICA inkshadeshq 4.hesap @inkshadeshq FCFS cüzdan …CE2F
