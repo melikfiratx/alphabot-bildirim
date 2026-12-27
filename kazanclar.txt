@@ -342,3 +342,4 @@ ORDICA inkshadeshq 1.hesap @inkshadeshq FCFS cüzdan …D6EA
 ORDICA 1secbefore 2.hesap @1secbefore GTD cüzdan …A451
 ORDICA inkshadeshq 2.hesap @inkshadeshq GTD cüzdan …D988
 ORDICA inkshadeshq 4.hesap @inkshadeshq FCFS cüzdan …CE2F
+Project Ishin 2.hesap @project_ishin (FCFS) cüzdan …128E
