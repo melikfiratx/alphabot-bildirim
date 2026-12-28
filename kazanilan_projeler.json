@@ -32,10 +32,12 @@
    "6b0f30bc620bbdd717d93203",
    "6b0f8a7f0803d8b44c2dd92a",
    "6b185c51b040da2f25a05867",
-   "6b2658d1904689f03d6df271"
+   "6b2658d1904689f03d6df271",
+   "6b300197b7f0de5ca7cc6644"
   ],
   "x": [
    "8bitshood",
+   "antewingman",
    "apein_rh",
    "binanceteddies",
    "bullsonelysium",
@@ -255,6 +257,7 @@
    "6b22c5d430c96b3bf70b89d6",
    "6b295dd5755393d4e530d6eb",
    "6b2acd79131b0b094d2a6954",
+   "6b300197b7f0de5ca7cc6644",
    "6b3155345c6f94a34c87fa20"
   ],
   "x": [
@@ -266,6 +269,7 @@
    "ama_protocol",
    "ankou_art",
    "antares_lab",
+   "antewingman",
    "anyo_nft",
    "ascendantsgames",
    "babybitcoinnft",
@@ -476,11 +480,17 @@
    "p:6b2b64706fbeeb81e866c03a": [
     "66ba683d9e376025"
    ],
+   "p:6b300197b7f0de5ca7cc6644": [
+    "27b4e4a7fdaf4c17"
+   ],
    "x:aerohoodclub": [
     "801124eee1563281"
    ],
    "x:ama_protocol": [
     "66ba683d9e376025"
+   ],
+   "x:antewingman": [
+    "27b4e4a7fdaf4c17"
    ],
    "x:chippiesnfts": [
     "ef95bf383cd6a407"
@@ -690,6 +700,9 @@
    "p:6b2acd79131b0b094d2a6954": [
     "4823eeb80636e0d5"
    ],
+   "p:6b300197b7f0de5ca7cc6644": [
+    "4b7c8e29dc4239ca"
+   ],
    "p:6b3155345c6f94a34c87fa20": [
     "ebda8c628e1a2c3d"
    ],
@@ -703,6 +716,9 @@
    ],
    "x:ama_protocol": [
     "4823eeb80636e0d5"
+   ],
+   "x:antewingman": [
+    "4b7c8e29dc4239ca"
    ],
    "x:brokepilled": [
     "6b5afa75f33eb121"
