@@ -346,3 +346,4 @@ Project Ishin 2.hesap @project_ishin (FCFS) cüzdan …128E
 Lazy Furi 2.hesap @lazyfuri_nfts GTD cüzdan …6588
 ORDICA antewingman 2.hesap @antewingman GTD cüzdan …B5DE
 ORDICA antewingman 4.hesap @antewingman GTD cüzdan …087B
+Wolfy Syndicate2. 1.hesap @wolfy_syndicate 0 GTD cüzdan …F8E1
