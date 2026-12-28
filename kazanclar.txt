@@ -343,3 +343,4 @@ ORDICA 1secbefore 2.hesap @1secbefore GTD cüzdan …A451
 ORDICA inkshadeshq 2.hesap @inkshadeshq GTD cüzdan …D988
 ORDICA inkshadeshq 4.hesap @inkshadeshq FCFS cüzdan …CE2F
 Project Ishin 2.hesap @project_ishin (FCFS) cüzdan …128E
+Lazy Furi 2.hesap @lazyfuri_nfts GTD cüzdan …6588

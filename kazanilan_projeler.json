@@ -254,7 +254,8 @@
    "6b0fe7450803d8b44c2ded00",
    "6b22c5d430c96b3bf70b89d6",
    "6b295dd5755393d4e530d6eb",
-   "6b2acd79131b0b094d2a6954"
+   "6b2acd79131b0b094d2a6954",
+   "6b3155345c6f94a34c87fa20"
   ],
   "x": [
    "1secbefore",
@@ -285,6 +286,7 @@
    "kitsuneonrh",
    "kpadfun",
    "kuramaverse",
+   "lazyfuri_nfts",
    "linid_nft",
    "losw_rh",
    "lotlings",
@@ -688,6 +690,9 @@
    "p:6b2acd79131b0b094d2a6954": [
     "4823eeb80636e0d5"
    ],
+   "p:6b3155345c6f94a34c87fa20": [
+    "ebda8c628e1a2c3d"
+   ],
    "x:1secbefore": [
     "4823eeb80636e0d5"
    ],
@@ -716,6 +721,9 @@
    ],
    "x:inkshadeshq": [
     "2d8b9539a22d6484"
+   ],
+   "x:lazyfuri_nfts": [
+    "ebda8c628e1a2c3d"
    ],
    "x:nolimitbnb": [
     "4343e0bebd019641"
