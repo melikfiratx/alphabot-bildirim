@@ -349,3 +349,4 @@ ORDICA antewingman 4.hesap @antewingman GTD cüzdan …087B
 Wolfy Syndicate2. 1.hesap @wolfy_syndicate 0 GTD cüzdan …F8E1
 KVORAX // 404.9 MHz 1.hesap @kvorax404 (FCFS) cüzdan …31CD
 Alienated 4.hesap @alienatedrh (FCFS) cüzdan …BBB6
+Crazy Mines and 1.hesap @crazymines_ 20x GTD and 30x FCFS cüzdan …7551
